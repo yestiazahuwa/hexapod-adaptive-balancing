@@ -85,12 +85,9 @@ roslaunch expo expo.launch
 B. Protokol Pengambilan Data (BAL OFF vs BAL ON)
 
 -Validasi Statis Papan Miring (STAND):
-
 Tempatkan robot di atas papan datar ($0^\circ$), aktifkan mode BAL ON, lalu miringkan papan secara bertahap hingga sudut terukur di inclinometer mencapai $12^\circ$–$14^\circ$.
-
 Verifikasi nilai koreksi dz pada kaki kiri/kanan di terminal dan pastikan sudut roll/pitch IMU kembali mendekati $0^\circ$–$2^\circ$.
 
 -Pengujian Lintasan Dinamis (Jalan Datar, Pecah, Miring, Kelereng):
 Lakukan pengambilan data secara berpasangan antara mode BAL OFF (mode = 0) dan BAL ON (mode = 1) pada kondisi baterai dan lintasan yang sama.
-
 Simpan log otomatis (bal_trace_*.csv dan bal_log_*.csv dari direktori /tmp) beserta rekaman video untuk setiap sesi pengujian guna menghitung nilai RMS, rata-rata, dan deviasi maksimum Roll serta Pitch.
