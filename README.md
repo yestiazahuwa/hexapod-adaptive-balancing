@@ -1,6 +1,6 @@
 # Hexapod Adaptive Body Balancing System (ROS)
 
-Sistem kendali keseimbangan (*body leveling & adaptive balancing*) secara *real-time* untuk robot hexapod 18-DOF berbasis ROS (Robot Operating System) pada NVIDIA Jetson Nano. Sistem ini mengintegrasikan pembacaan orientasi IMU dan sensor tekanan telapak kaki ke dalam perhitungan *Inverse Kinematics* (IK) untuk menjaga postur bodi tetap datar saat melewati medan tidak rata maupun bidang miring.
+Sistem kendali keseimbangan (*body leveling & adaptive balancing*) secara *real-time* untuk robot hexapod 18-DOF berbasis ROS (Robot Operating System) pada NVIDIA Jetson Nano. Sistem ini mengintegrasikan pembacaan orientasi IMU ke dalam perhitungan *Inverse Kinematics* (IK) untuk menjaga postur bodi tetap datar saat melewati medan tidak rata maupun bidang miring.
 
 ---
 
