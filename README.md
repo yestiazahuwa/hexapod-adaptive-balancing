@@ -38,12 +38,59 @@ Proses tuning dilakukan secara bertahap untuk mendapatkan keseimbangan antara re
 
 a. Penentuan Batas Saturasi (max_dz) dan Gain Profil:
 - Setiap skenario lintasan menggunakan profil parameter tersendiri (BalProfile), seperti BAL_P_STAND (uji statis papan miring), SLOPE (lintasan menanjak/miring), dan ROCK (lintasan berbatu).
-- Nilai max_dz disesuaikan dengan batas jangkauan mekanis kaki agar koreksi kemiringan hingga $13^\circ$–$14^\circ$ tidak terpotong (saturasi) sebelum bodi kembali datar.
+- Nilai max_dz disesuaikan dengan batas jangkauan mekanis kaki agar koreksi kemiringan hingga 13–14 tidak terpotong (saturasi) sebelum bodi kembali datar.
 
 b. Tuning Proporsional ($K_p$) & Integral ($K_i$):
 - $K_p$ dinaikkan secara bertahap hingga bodi robot merespons perubahan kemiringan papan dengan cepat tanpa overshoot berlebih.
-- $K_i$ (dengan batas clamping Ir dan Ip) digunakan untuk menghilangkan steady-state error (sisa kemiringan bodi) mendekati $0^\circ$–$2^\circ$ tanpa memicu integral windup.
+- $K_i$ (dengan batas clamping Ir dan Ip) digunakan untuk menghilangkan steady-state error (sisa kemiringan bodi) mendekati 0–2 tanpa memicu integral windup.
 
 c. Penyesuaian Filter Sudut & Derivatif ($K_d$):
 
 Frekuensi potong (cutoff frequency) filter sudut disesuaikan agar mampu meredam noise getaran servo namun tetap responsif terhadap frekuensi langkah kaki (gait ±4 Hz) sehingga osilasi roll saat berjalan dapat diredam.
+
+
+4. Struktur Direktori Workspace
+Plaintext
+src/expo/
+├── include/
+│   ├── inverse.cpp           # Implementasi solver 3-DOF Inverse Kinematics
+│   └── inverse_header.h      # Definisi struktur kinematika & parameter link kaki
+├── src/
+│   ├── subbb.cpp             # Node utama kontrol gerak, gait, & algoritma PID balancing
+│   ├── sensor.cpp            # Node pembacaan IMU BNO055 & sensor jarak/lingkungan
+│   ├── ads1115_foot.h        # Driver I2C ADS1115 untuk 6 sensor telapak kaki RFP602
+│   ├── cal_foot.cpp          # Program kalibrasi baseline sensor tekanan telapak kaki
+│   ├── servopubb.cpp         # Publisher perintah sudut ke aktuator Dynamixel
+│   └── stopp.cpp             # Prosedur penghentian aman (emergency stop)
+└── launch/
+    └── expo.launch           # Launch file utama sistem robot
+
+
+5. Cara Menjalankan & Protokol Pengambilan Data Uji
+A. Menjalankan Sistem
+Bash
+# 1. Clone ke dalam workspace catkin
+mkdir -p ~/catkin_ws/src && cd ~/catkin_ws/src
+git clone <URL_REPO_KAMU>
+cd ~/catkin_ws && catkin_make
+source devel/setup.bash
+
+# 2. Kalibrasi sensor kaki (opsional jika posisi sensor berubah)
+rosrun expo cal_foot
+
+# 3. Jalankan node utama
+roslaunch expo expo.launch
+
+
+B. Protokol Pengambilan Data (BAL OFF vs BAL ON)
+
+-Validasi Statis Papan Miring (STAND):
+
+Tempatkan robot di atas papan datar ($0^\circ$), aktifkan mode BAL ON, lalu miringkan papan secara bertahap hingga sudut terukur di inclinometer mencapai $12^\circ$–$14^\circ$.
+
+Verifikasi nilai koreksi dz pada kaki kiri/kanan di terminal dan pastikan sudut roll/pitch IMU kembali mendekati $0^\circ$–$2^\circ$.
+
+-Pengujian Lintasan Dinamis (Jalan Datar, Pecah, Miring, Kelereng):
+Lakukan pengambilan data secara berpasangan antara mode BAL OFF (mode = 0) dan BAL ON (mode = 1) pada kondisi baterai dan lintasan yang sama.
+
+Simpan log otomatis (bal_trace_*.csv dan bal_log_*.csv dari direktori /tmp) beserta rekaman video untuk setiap sesi pengujian guna menghitung nilai RMS, rata-rata, dan deviasi maksimum Roll serta Pitch.
