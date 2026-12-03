@@ -47,8 +47,6 @@ b. Tuning Proporsional ($K_p$) & Integral ($K_i$):
 c. Penyesuaian Filter Sudut & Derivatif ($K_d$):
 
 Frekuensi potong (cutoff frequency) filter sudut disesuaikan agar mampu meredam noise getaran servo namun tetap responsif terhadap frekuensi langkah kaki (gait ±4 Hz) sehingga osilasi roll saat berjalan dapat diredam.
-
-
 4. Struktur Direktori Workspace
 Plaintext
 src/expo/
@@ -64,8 +62,6 @@ src/expo/
 │   └── stopp.cpp             # Prosedur penghentian aman (emergency stop)
 └── launch/
     └── expo.launch           # Launch file utama sistem robot
-
-
 5. Cara Menjalankan & Protokol Pengambilan Data Uji
 A. Menjalankan Sistem
 Bash
@@ -80,8 +76,6 @@ rosrun expo cal_foot
 
 # 3. Jalankan node utama
 roslaunch expo expo.launch
-
-
 B. Protokol Pengambilan Data (BAL OFF vs BAL ON)
 
 -Validasi Statis Papan Miring (STAND):
